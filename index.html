@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#059669" />
+  <title>FREE MB REWARD — ফ্রিতে MB রিওয়ার্ড প্রোগ্রাম</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --g50:#ecfdf5; --g100:#d1fae5; --g500:#10b981; --g600:#059669; --g700:#047857;
+      --b50:#eff6ff; --b100:#dbeafe; --b600:#2563eb; --b700:#1d4ed8;
+      --s50:#f8fafc; --s100:#f1f5f9; --s200:#e2e8f0; --s400:#94a3b8; --s600:#475569; --s800:#1e293b; --s900:#0f172a;
+      --red50:#fef2f2; --red600:#dc2626; --amb50:#fffbeb; --amb200:#fde68a; --amb800:#92400e;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    body {
+      font-family:"Hind Siliguri","Plus Jakarta Sans",system-ui,sans-serif;
+      background:linear-gradient(155deg,var(--g50) 0%,#fff 48%,var(--b50) 100%);
+      color:var(--s800); min-height:100vh; line-height:1.55;
+    }
+    .app { max-width:490px; margin:0 auto; padding:14px 12px 26px; min-height:100vh; display:flex; flex-direction:column; }
+    .hdr { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+    .brand { display:flex; align-items:center; gap:9px; cursor:pointer; min-width:0; }
+    .brand svg { width:38px; height:38px; flex-shrink:0; }
+    .b-name { font-family:"Plus Jakarta Sans","Hind Siliguri",sans-serif; font-weight:800; font-size:1rem; background:linear-gradient(90deg,var(--g700),var(--b700)); -webkit-background-clip:text; color:transparent; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .b-tag { font-size:.68rem; color:var(--s600); font-weight:600; display:block; }
+    .hdr-right { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .hist-btn { display:inline-flex; align-items:center; gap:5px; background:linear-gradient(135deg,var(--g50),var(--b50)); border:1px solid var(--g100); color:var(--g700); font:700 .75rem inherit; padding:5px 10px; border-radius:99px; cursor:pointer; }
+    .hist-cnt { background:linear-gradient(135deg,var(--g600),var(--b600)); color:#fff; font:800 .66rem "Plus Jakarta Sans",sans-serif; min-width:17px; height:17px; padding:0 4px; border-radius:99px; display:inline-flex; align-items:center; justify-content:center; }
+    .step-pill { background:#fff; border:1px solid var(--b100); color:var(--b700); font-size:.74rem; font-weight:700; padding:5px 10px; border-radius:99px; white-space:nowrap; }
+    .card { position:relative; background:rgba(255,255,255,.97); border:1px solid var(--s200); border-radius:22px; padding:22px 18px; box-shadow:0 22px 45px -16px rgba(15,23,42,.15); flex:1; }
+    .stepper { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:16px; }
+    .s-bar { height:5px; border-radius:99px; background:var(--s200); transition:.3s; }
+    .s-bar.done { background:var(--g500); }
+    .s-bar.cur { background:linear-gradient(90deg,var(--g600),var(--b600)); }
+    .loader { position:absolute; inset:0; background:rgba(255,255,255,.9); border-radius:22px; z-index:20; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+    .loader[hidden], .alert[hidden], .banner[hidden], .notice[hidden], [hidden] { display:none !important; }
+    .spin { width:36px; height:36px; border:4px solid var(--g100); border-top-color:var(--g600); border-right-color:var(--b600); border-radius:50%; animation:sp .8s linear infinite; }
+    @keyframes sp { to { transform:rotate(360deg); } }
+    .alert { padding:11px 13px; border-radius:12px; font-size:.88rem; font-weight:600; margin-bottom:14px; }
+    .alert.err { background:var(--red50); color:var(--red600); border:1px solid #fecaca; }
+    .alert.ok { background:var(--g50); color:var(--g700); border:1px solid var(--g100); }
+    .banner { display:flex; align-items:center; gap:8px; background:linear-gradient(90deg,var(--g50),var(--b50)); border:1px solid var(--b100); color:var(--b700); padding:9px 12px; border-radius:12px; font-size:.83rem; margin-bottom:14px; }
+    .notice { background:var(--amb50); border:1px solid var(--amb200); color:var(--amb800); padding:10px 12px; border-radius:12px; font-size:.8rem; font-weight:600; margin-bottom:14px; display:flex; flex-direction:column; gap:7px; }
+    .btn-sm { align-self:flex-start; background:#fff; border:1px solid var(--amb200); color:var(--amb800); font:700 .76rem inherit; padding:4px 10px; border-radius:8px; cursor:pointer; }
+    .scr { display:none; }
+    .scr.active { display:block; animation:up .3s ease; }
+    @keyframes up { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+    .hero { display:flex; flex-direction:column; align-items:center; gap:8px; margin-bottom:12px; }
+    .hero svg { width:68px; height:68px; }
+    .chip { display:inline-block; font-size:.76rem; font-weight:700; padding:4px 12px; border-radius:99px; }
+    .c-g { background:var(--g50); color:var(--g700); border:1px solid var(--g100); }
+    .c-b { background:var(--b50); color:var(--b700); border:1px solid var(--b100); }
+    .c-r { background:#fef3c7; color:#b45309; border:1px solid #fde68a; }
+    .title { font-size:1.35rem; font-weight:700; color:var(--s900); text-align:center; line-height:1.35; margin-bottom:8px; }
+    .desc { font-size:.92rem; color:var(--s600); text-align:center; margin-bottom:18px; }
+    .mini-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:20px; }
+    .mini { background:var(--s50); border:1px solid var(--s200); border-radius:12px; padding:9px 5px; text-align:center; font-size:.78rem; font-weight:600; }
+    .mini b { width:22px; height:22px; border-radius:50%; background:linear-gradient(135deg,var(--g600),var(--b600)); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 4px; font-size:.75rem; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; font:700 .95rem inherit; padding:13px 14px; border-radius:14px; border:2px solid transparent; cursor:pointer; text-decoration:none; transition:.16s; }
+    .btn:active:not(:disabled) { transform:scale(.98); }
+    .btn:disabled { opacity:.45; cursor:not-allowed; }
+    .btn-w { width:100%; }
+    .btn-p { background:linear-gradient(135deg,var(--g600),var(--b600)); color:#fff; box-shadow:0 10px 20px -8px rgba(5,150,105,.5); }
+    .btn-b { background:var(--b600); color:#fff; }
+    .btn-s { background:var(--b50); color:var(--b700); border-color:var(--b100); }
+    .btn-o { background:#fff; color:var(--s800); border-color:var(--s200); }
+    .btn-wa { background:#16a34a; color:#fff; }
+    .btn-fb { background:#1877f2; color:#fff; }
+    .btn-ms { background:linear-gradient(135deg,#0084ff,#2563eb); color:#fff; }
+    .btn-sms { background:linear-gradient(135deg,#059669,#0284c7); color:#fff; }
+    .ad-box { background:linear-gradient(180deg,var(--s50),#fff); border:1.5px dashed var(--b100); border-radius:14px; padding:18px 14px; text-align:center; margin-bottom:16px; }
+    .ad-note { margin-top:10px; font-size:.84rem; font-weight:600; color:var(--b700); }
+    .ad-note.ok { color:var(--g700); }
+    .ad-fb { margin-top:10px; background:none; border:none; color:var(--b700); font:700 .8rem inherit; text-decoration:underline; cursor:pointer; }
+    .sim-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px; }
+    .sim { position:relative; background:var(--s50); border:2px solid var(--s200); border-radius:14px; padding:14px 8px; display:flex; flex-direction:column; align-items:center; gap:8px; cursor:pointer; font:700 .88rem inherit; color:var(--s800); }
+    .sim.sel { background:var(--g50); border-color:var(--g600); transform:translateY(-2px); }
+    .sim-i { width:48px; height:48px; border-radius:13px; display:flex; align-items:center; justify-content:center; font:800 .92rem "Plus Jakarta Sans",sans-serif; color:#fff; }
+    .gp { background:linear-gradient(135deg,#0284c7,#2563eb); } .bl { background:linear-gradient(135deg,#059669,#0d9488); }
+    .robi { background:linear-gradient(135deg,#1d4ed8,#0f766e); } .air { background:linear-gradient(135deg,#047857,#1d4ed8); }
+    .chk { position:absolute; top:7px; right:7px; width:20px; height:20px; border-radius:50%; background:var(--g600); color:#fff; font-size:.72rem; display:none; align-items:center; justify-content:center; }
+    .sim.sel .chk { display:flex; }
+    .lbl { display:block; font-size:.88rem; font-weight:700; margin-bottom:6px; color:var(--s800); }
+    .ph-box { display:flex; border:2px solid var(--s200); border-radius:12px; background:var(--s50); overflow:hidden; margin-bottom:6px; }
+    .ph-box:focus-within { border-color:var(--b600); background:#fff; }
+    .cc { background:var(--b50); color:var(--b700); font:700 1rem "Plus Jakarta Sans",sans-serif; padding:12px; border-right:1px solid var(--s200); }
+    .ph-box input { flex:1; border:none; background:transparent; padding:12px; font:600 1rem "Plus Jakarta Sans",sans-serif; outline:none; width:100%; }
+    .sec-note { display:flex; gap:8px; background:var(--g50); border:1px solid var(--g100); color:var(--g700); padding:10px 12px; border-radius:12px; font-size:.82rem; font-weight:600; margin:12px 0 16px; }
+    .pills { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:12px; }
+    .pill { background:var(--b50); border:1px solid var(--b100); color:var(--b700); font-size:.8rem; padding:4px 11px; border-radius:99px; }
+    .prog-card { background:linear-gradient(135deg,var(--g50),var(--b50)); border:1px solid var(--b100); border-radius:14px; padding:14px; margin-bottom:16px; }
+    .prog-top { display:flex; justify-content:space-between; font-weight:800; font-size:.94rem; margin-bottom:8px; }
+    .track { height:13px; background:#fff; border-radius:99px; border:1px solid var(--s200); overflow:hidden; margin-bottom:10px; }
+    .fill { height:100%; background:linear-gradient(90deg,var(--g500),var(--b600)); border-radius:99px; transition:width .4s; }
+    .ref-btn { background:#fff; border:1px solid var(--s200); color:var(--b700); font:700 .8rem inherit; padding:5px 11px; border-radius:99px; cursor:pointer; }
+    .copy-row { display:flex; gap:8px; margin-bottom:12px; }
+    .copy-row input { flex:1; min-width:0; padding:10px; border:1.5px solid var(--s200); border-radius:11px; background:var(--s50); font:500 .83rem "Plus Jakarta Sans",sans-serif; }
+    .share-pre { background:var(--g50); border:1px solid var(--g100); border-radius:12px; padding:11px; font-size:.8rem; margin-bottom:14px; white-space:pre-line; word-break:break-word; }
+    .box-card { margin-top:14px; background:var(--s50); border:1px solid var(--s200); border-radius:14px; padding:13px 14px; }
+    .box-card h3 { font-size:.94rem; color:var(--s900); margin-bottom:8px; }
+    .box-card ul { padding-left:18px; font-size:.82rem; color:var(--s600); display:flex; flex-direction:column; gap:5px; }
+    .act-row { display:flex; justify-content:space-between; background:#fff; border:1px solid var(--s200); border-radius:10px; padding:7px 11px; font-size:.82rem; margin-bottom:6px; }
+    /* History System */
+    .h-hero { background:linear-gradient(135deg,#047857,#059669 45%,#1d4ed8); color:#fff; border-radius:14px; padding:16px; margin-bottom:14px; }
+    .h-top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+    .h-kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .h-kpi { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.22); border-radius:11px; padding:8px 6px; text-align:center; }
+    .h-kpi b { display:block; font:800 1rem "Plus Jakarta Sans",sans-serif; }
+    .h-kpi span { font-size:.69rem; opacity:.9; }
+    .h-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; background:var(--s100); padding:4px; border-radius:11px; margin-bottom:14px; }
+    .h-tab { border:none; background:transparent; font:700 .8rem inherit; color:var(--s600); padding:7px 5px; border-radius:8px; cursor:pointer; }
+    .h-tab.active { background:#fff; color:var(--g700); box-shadow:0 2px 6px rgba(15,23,42,.08); }
+    .tl { position:relative; display:flex; flex-direction:column; gap:10px; padding-left:15px; }
+    .tl::before { content:""; position:absolute; left:5px; top:8px; bottom:8px; width:2px; background:linear-gradient(180deg,var(--g500),var(--b600),var(--s200)); }
+    .tl-c { position:relative; background:#fff; border:1px solid var(--s200); border-radius:12px; padding:10px 12px; }
+    .tl-d { position:absolute; left:-14px; top:14px; width:10px; height:10px; border-radius:50%; background:var(--g500); border:2px solid #fff; box-shadow:0 0 0 3px var(--g100); }
+    .tl-d.r { background:var(--b600); box-shadow:0 0 0 3px var(--b100); }
+    .tl-h { display:flex; justify-content:space-between; gap:6px; font-size:.88rem; font-weight:700; color:var(--s900); margin-bottom:3px; }
+    .tl-b { font-size:.68rem; padding:2px 7px; border-radius:99px; white-space:nowrap; }
+    .b-s { background:var(--g50); color:var(--g700); border:1px solid var(--g100); }
+    .b-r { background:var(--b50); color:var(--b700); border:1px solid var(--b100); }
+    .tl-p { font-size:.8rem; color:var(--s600); margin-bottom:4px; }
+    .tl-m { display:flex; justify-content:space-between; font-size:.71rem; color:var(--s400); font-weight:600; }
+    .rw-box { background:var(--s50); border:1px solid var(--s200); border-radius:14px; padding:13px; margin-bottom:16px; }
+    .rw-row { display:flex; justify-content:space-between; font-size:.9rem; border-bottom:1px dashed var(--s200); padding:7px 0; }
+    .rw-row:last-child { border:none; }
+    .ftr { margin-top:16px; text-align:center; font-size:.78rem; color:var(--s600); display:flex; flex-direction:column; gap:5px; }
+    .ftr-btn { background:none; border:none; color:var(--b700); font:700 .8rem inherit; cursor:pointer; }
+    .legal h2 { font-size:1.25rem; margin-bottom:6px; } .legal h3 { font-size:.98rem; color:var(--b700); margin:12px 0 3px; }
+    .legal p, .legal li { font-size:.86rem; color:var(--s600); } .legal ul { padding-left:18px; }
+    .mt12 { margin-top:12px; }
+    @media (max-width:380px) { .row2,.sim-grid { grid-template-columns:1fr; } .b-tag { display:none; } }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
+      <svg viewBox="0 0 44 44" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="44" y2="44"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient></defs><rect width="44" height="44" rx="12" fill="url(#lg)"/><path d="M12 27C12 20.9 16.9 16 23 16S34 20.9 34 27" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".5"/><path d="M16 27c0-3.9 3.1-7 7-7s7 3.1 7 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="23" cy="27.5" r="3" fill="#fff"/></svg>
+      <div><span class="b-name" id="brandNameText">FREE MB REWARD</span><span class="b-tag">Bangladesh Community Reward</span></div>
+    </div>
+    <div class="hdr-right">
+      <button type="button" class="hist-btn" id="btnHeaderHistory">হিস্ট্রি <span class="hist-cnt" id="headerHistoryCount">0</span></button>
+      <span class="step-pill" id="stepIndicator">স্বাগতম</span>
+    </div>
+  </header>
+
+  <main class="card">
+    <div class="stepper"><div class="s-bar cur" id="sb1"></div><div class="s-bar" id="sb2"></div><div class="s-bar" id="sb3"></div><div class="s-bar" id="sb4"></div></div>
+    <div class="loader" id="loadingOverlay" hidden><div class="spin"></div><p>অপেক্ষা করুন...</p></div>
+    <div class="alert" id="alertBox" hidden></div>
+    <div class="banner" id="inviteBanner" hidden>আপনি একজন বন্ধুর আমন্ত্রণ লিংকে এসেছেন (<strong id="inviteCodeBadge"></strong>)</div>
+
+    <!-- 1. WELCOME -->
+    <section class="scr active" id="screenWelcome" data-step="স্বাগতম" data-bar="1">
+      <div class="hero">
+        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/><path d="M14 28c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="#1D4ED8" stroke-width="2.8" stroke-linecap="round"/><path d="M18.5 28c0-3 2.5-5.5 5.5-5.5s5.5 2.5 5.5 5.5" stroke="#059669" stroke-width="2.8" stroke-linecap="round"/><circle cx="24" cy="29" r="2.6" fill="#059669"/></svg>
+        <span class="chip c-g">সহজ ও স্বচ্ছ প্রক্রিয়া</span>
+      </div>
+      <h1 class="title">আপনি কি ফ্রিতে MB নিতে চান?</h1>
+      <p class="desc">সহজ ৩টি ধাপ সম্পন্ন করে এবং ২০ জন নতুন বন্ধুকে আমন্ত্রণ জানিয়ে ফ্রি MB রিওয়ার্ডের যোগ্যতা অর্জন করুন। কোনো OTP বা পিন লাগবে না।</p>
+      <div class="mini-grid">
+        <div class="mini"><b>১</b>SIM নির্বাচন</div>
+        <div class="mini"><b>২</b>নম্বর প্রদান</div>
+        <div class="mini"><b>৩</b>২০ রেফারেল</div>
+      </div>
+      <div class="row2">
+        <button type="button" class="btn btn-p" id="btnWelcomeYes">YES ✓</button>
+        <button type="button" class="btn btn-o" id="btnWelcomeNo">NO ✕</button>
+      </div>
+    </section>
+
+    <!-- 1B. EXIT -->
+    <section class="scr" id="screenExit" data-step="বিদায়" data-bar="1">
+      <h2 class="title">ধন্যবাদ! ভিজিট করার জন্য কৃতজ্ঞ।</h2>
+      <p class="desc">আপনি চাইলে যেকোনো সময় ফিরে এসে রিওয়ার্ড প্রোগ্রামে অংশগ্রহণ করতে পারেন।</p>
+      <button type="button" class="btn btn-s btn-w" id="btnExitBack">আবার শুরু করুন</button>
+    </section>
+
+    <!-- 2. ADVERTISEMENT -->
+    <section class="scr" id="screenAd" data-step="স্পন্সর ধাপ" data-bar="2">
+      <div class="hero"><span class="chip c-r" id="adTypeBadge">প্রয়োজনীয় স্পন্সর ধাপ</span></div>
+      <div class="ad-box">
+        <h2 class="title" id="adTitle">স্পন্সর অফার</h2>
+        <p class="desc" id="adDesc"></p>
+
+        <!-- IN-PAGE AD BANNER SLOT (এখানে চাইলে ব্যানার অ্যাড <script> কোড বসাতে পারেন) -->
+        <div id="inPageAdSlot"></div>
+
+        <div id="adLinkWrapper">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-b btn-w" id="btnOpenAd">
+            <span id="adBtnText">স্পন্সর পেজ দেখুন</span> ↗
+          </a>
+          <button type="button" class="ad-fb" id="btnOpenAdSameTab">ফোনে নতুন ট্যাবে অ্যাড না খুললে এখানে চাপুন</button>
+        </div>
+        <p class="ad-note" id="adStatusNote"></p>
+      </div>
+      <button type="button" class="btn btn-p btn-w" id="btnAdContinue">Continue &rarr;</button>
+    </section>
+
+    <!-- 3. SIM SELECTION -->
+    <section class="scr" id="screenSim" data-step="ধাপ ১ / ৩" data-bar="2">
+      <h2 class="title">আপনি কোন SIM-এ MB নিতে চান?</h2>
+      <p class="desc">আপনার মোবাইল সিম অপারেটর নির্বাচন করুন:</p>
+      <div class="sim-grid">
+        <button type="button" class="sim" data-sim="GP"><span class="sim-i gp">GP</span>Grameenphone<span class="chk">✓</span></button>
+        <button type="button" class="sim" data-sim="BL"><span class="sim-i bl">BL</span>Banglalink<span class="chk">✓</span></button>
+        <button type="button" class="sim" data-sim="Robi"><span class="sim-i robi">Robi</span>Robi<span class="chk">✓</span></button>
+        <button type="button" class="sim" data-sim="Airtel"><span class="sim-i air">Airtel</span>Airtel<span class="chk">✓</span></button>
+      </div>
+      <button type="button" class="btn btn-p btn-w" id="btnSimSubmit">Submit &rarr;</button>
+    </section>
+
+    <!-- 4. MOBILE NUMBER -->
+    <section class="scr" id="screenPhone" data-step="ধাপ ২ / ৩" data-bar="3">
+      <h2 class="title">আপনার মোবাইল নম্বর দিন</h2>
+      <p class="desc">১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর লিখুন (যেমন: 017XXXXXXXX):</p>
+      <form id="phoneForm" novalidate>
+        <label class="lbl" for="phoneInput">মোবাইল নম্বর (SIM: <strong id="selectedSimHint">-</strong>)</label>
+        <div class="ph-box"><span class="cc">+88</span><input type="tel" id="phoneInput" inputmode="numeric" placeholder="017XXXXXXXX" maxlength="14" required /></div>
+        <div class="sec-note">🔒 নিরাপত্তা নিশ্চয়তা: আমরা কখনোই OTP, পিন বা পাসওয়ার্ড চাই না।</div>
+        <button type="submit" class="btn btn-p btn-w" id="btnPhoneSubmit">Submit ✓</button>
+      </form>
+    </section>
+
+    <!-- 5. REFERRAL DASHBOARD -->
+    <section class="scr" id="screenReferral" data-step="ধাপ ৩ / ৩" data-bar="4">
+      <div class="notice" id="offlinePreviewNotice" hidden>
+        <span>প্রিভিউ মোড: আসল রেফারেল কাউন্ট পেতে আপনার Node.js সার্ভার (`server.js`) সংযুক্ত করুন।</span>
+        <button type="button" class="btn-sm" id="btnResetPreview">নতুন করে শুরু করুন (Reset)</button>
+      </div>
+      <div class="pills">
+        <span class="pill">SIM: <strong id="dashSim">-</strong></span>
+        <span class="pill">নম্বর: <strong id="dashPhone">-</strong></span>
+      </div>
+      <h2 class="title">২০ জন বন্ধুকে শেয়ার করুন!</h2>
+      <div class="prog-card">
+        <div class="prog-top"><span id="referralCounterText">0/20 Referrals Completed</span><span id="referralPctText" style="color:var(--g700)">0%</span></div>
+        <div class="track"><div class="fill" id="referralProgressFill" style="width:0%"></div></div>
+        <button type="button" class="ref-btn" id="btnRefreshProgress">↻ আপডেট চেক করুন</button>
+      </div>
+
+      <label class="lbl" for="referralLinkInput">আপনার ইউনিক রেফারেল লিংক</label>
+      <div class="copy-row">
+        <input type="text" id="referralLinkInput" readonly />
+        <button type="button" class="btn btn-b" id="btnCopyLink">Copy All</button>
+      </div>
+
+      <div class="share-pre"><strong style="color:var(--g700)">শেয়ারের সাথে যাওয়া সম্পূর্ণ প্রোমো লেখা ও লিংক:</strong><br><span id="shareMessagePreviewText"></span></div>
+
+      <div class="row2" style="margin-bottom:14px">
+        <button type="button" class="btn btn-ms" id="btnShareMessenger">Messenger Share</button>
+        <button type="button" class="btn btn-fb" id="btnShareFacebook">Facebook Post</button>
+        <button type="button" class="btn btn-wa" id="btnShareWhatsapp">WhatsApp Share</button>
+        <button type="button" class="btn btn-sms" id="btnShareDirect">SMS / Direct</button>
+      </div>
+
+      <button type="button" class="btn btn-p btn-w" id="btnGoToReward" hidden>রিওয়ার্ড স্ক্রিনে যান &rarr;</button>
+
+      <div class="box-card">
+        <h3>অংশগ্রহণ স্ট্যাটাস</h3>
+        <div class="act-row"><span>SIM ও নম্বর যাচাই</span><strong style="color:var(--g700)" id="actRegStatus">সম্পন্ন</strong></div>
+        <div class="act-row"><span>বৈধ রেফারেল অগ্রগতি</span><strong style="color:var(--b700)" id="actRefStatus">0 / 20</strong></div>
+        <div class="act-row"><span>রিওয়ার্ড স্ট্যাটাস</span><strong style="color:var(--b700)" id="actRewardStatus">অপেক্ষমাণ</strong></div>
+      </div>
+
+      <div class="box-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3 style="margin:0">সাম্প্রতিক সাকসেস হিস্ট্রি</h3>
+          <button type="button" class="ref-btn" id="btnOpenFullHistory">সব দেখুন &rarr;</button>
+        </div>
+        <div id="dashHistoryPreview"></div>
+      </div>
+
+      <div class="box-card">
+        <h3>শর্তাবলি</h3>
+        <ul>
+          <li>আপনার লিংকে এসে নতুন ব্যবহারকারী SIM ও বৈধ নম্বর দিয়ে অংশগ্রহণ করলেই কেবল ১টি রেফারেল গণনা হবে।</li>
+          <li>একই নম্বর বা ডুপ্লিকেট কার্যক্রম গ্রহণযোগ্য নয়।</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. REWARD -->
+    <section class="scr" id="screenReward" data-step="রিওয়ার্ড যোগ্যতা" data-bar="4">
+      <div class="hero"><span class="chip c-g">✓ যোগ্যতা অর্জিত</span></div>
+      <h2 class="title">অভিনন্দন! আপনি রিওয়ার্ডের জন্য যোগ্য হয়েছেন।</h2>
+      <div class="rw-box">
+        <div class="rw-row"><span>SIM অপারেটর</span><strong id="rewardSim">-</strong></div>
+        <div class="rw-row"><span>মোবাইল নম্বর</span><strong id="rewardPhone">-</strong></div>
+        <div class="rw-row"><span>রেফারেল সম্পন্ন</span><strong id="rewardRefCount">20/20</strong></div>
+        <div class="rw-row"><span>অবস্থা</span><strong style="color:var(--g700)" id="rewardEligibilityStatus">যোগ্য (Eligible)</strong></div>
+      </div>
+      <button type="button" class="btn btn-p btn-w" id="btnRequestReward">রিওয়ার্ড রিকোয়েস্ট পাঠান</button>
+      <div class="sec-note" id="rewardRequestResult" hidden>
+        <div><strong>রিকোয়েস্ট আইডি:</strong> <span id="rewardReqId">-</span><br><strong>স্ট্যাটাস:</strong> <span id="rewardReqStatus">অনুমোদিত API সংযোগের অপেক্ষায়</span></div>
+      </div>
+      <button type="button" class="btn btn-o btn-w mt12" id="btnBackToDashboard">ড্যাশবোর্ডে ফিরে যান</button>
+    </section>
+
+    <!-- 7. PREMIUM HISTORY -->
+    <section class="scr" id="screenHistory" data-step="সাকসেস হিস্ট্রি" data-bar="4">
+      <div class="h-hero">
+        <div class="h-top">
+          <div><strong style="font-size:1.1rem">সাকসেস ও অ্যাক্টিভিটি হিস্ট্রি</strong><div style="font-size:.78rem;opacity:.9">প্রতিটি সম্পন্ন ধাপের রেকর্ড</div></div>
+          <span style="background:rgba(255,255,255,.2);padding:3px 9px;border-radius:99px;font-size:.72rem;font-weight:700">✓ Verified</span>
+        </div>
+        <div class="h-kpis">
+          <div class="h-kpi"><b id="histKpiSteps">0</b><span>সম্পন্ন ধাপ</span></div>
+          <div class="h-kpi"><b id="histKpiRefs">0/20</b><span>রেফারেল</span></div>
+          <div class="h-kpi"><b id="histKpiStatus">সক্রিয়</b><span>স্ট্যাটাস</span></div>
+        </div>
+      </div>
+      <div class="h-tabs">
+        <button type="button" class="h-tab active" data-filter="all">সব হিস্ট্রি</button>
+        <button type="button" class="h-tab" data-filter="success">সাকসেস ধাপ</button>
+        <button type="button" class="h-tab" data-filter="reward">রিওয়ার্ড/শেয়ার</button>
+      </div>
+      <div id="historyTimelineContainer"></div>
+      <button type="button" class="btn btn-s btn-w mt12" id="btnHistoryBack">ফিরে যান</button>
+    </section>
+
+    <!-- 8 & 9. LEGAL -->
+    <section class="scr legal" id="screenPrivacy" data-step="Privacy Policy" data-bar="1">
+      <h2>Privacy Policy</h2>
+      <h3>1. Data Collection</h3><p>We collect only SIM operator and Bangladeshi mobile number for duplicate prevention and referral tracking. We never ask for OTP, PIN, or passwords.</p>
+      <h3>2. Sponsor Links</h3><p>External sponsor links are governed by their respective privacy policies.</p>
+      <button type="button" class="btn btn-s btn-w mt12 btn-legal-back">ফিরে যান</button>
+    </section>
+    <section class="scr legal" id="screenTerms" data-step="Terms & Conditions" data-bar="1">
+      <h2>Terms &amp; Conditions</h2>
+      <ul>
+        <li>Only genuine new users who register via your unique link count toward the 20-referral goal.</li>
+        <li>MB delivery requires integration with an authorized telecom or recharge API.</li>
+      </ul>
+      <button type="button" class="btn btn-s btn-w mt12 btn-legal-back">ফিরে যান</button>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <p>&copy; <span id="footerYear"></span> <span id="footerBrandName">FREE MB REWARD</span></p>
+    <div>
+      <button type="button" class="ftr-btn" id="btnOpenPrivacy">Privacy Policy</button> &bull;
+      <button type="button" class="ftr-btn" id="btnOpenTerms">Terms &amp; Conditions</button>
+    </div>
+    <p style="font-size:.72rem;color:var(--s400)">Disclaimer: MB fulfillment requires authorized operator/recharge API integration.</p>
+  </footer>
+</div>
+
+<script>
+  const CONFIG = {
+    websiteName: "FREE MB REWARD",
+    referralTarget: 20,
+    apiBaseUrl: "",
+    shareMessage: `🎉 ভাইইই! ফ্রিতে ২০ জিবি MB পেয়ে গেছি! 😍🔥
+
+আপনাদের যতগুলো সিম আছে, সব সিমেই চেষ্টা করে দেখুন। GP, Banglalink, Robi অথবা Airtel—যেকোনো সিম দিয়ে অংশগ্রহণ করতে পারবেন!
+
+📢 সময় থাকতে তাড়াতাড়ি লিংকে গিয়ে অংশগ্রহণ করে নিন।
+
+আর সম্ভব হলে আপনাদের বন্ধুদেরও জানিয়ে দিন, তারাও যেন সুযোগটি মিস না করে!
+
+👇 দেরি না করে এখনই লিংকে ক্লিক করুন
+
+❤️ ভাই, আপনিও পেয়ে গেলে একটা ধন্যবাদ দিতে ভুলবেন না!:`,
+    advertisements: [
+      { url: "https://uplcm.com/4/12418608", enabled: true, required: true, title: "স্পন্সর অফার ১", description: "SIM নির্বাচন ধাপে যেতে নিচের স্পন্সর বাটনে ক্লিক করে পেজটি দেখুন।", buttonText: "স্পন্সর পেজ দেখুন (Step 1)" },
+      { url: "https://uplcm.com/4/12418607", enabled: true, required: true, title: "স্পন্সর অফার ২", description: "মোবাইল নম্বর দেওয়ার আগে নিচের স্পন্সর বাটনে ক্লিক করে পেজটি দেখুন।", buttonText: "স্পন্সর পেজ দেখুন (Step 2)" },
+      { url: "https://uplcm.com/4/12418546", enabled: true, required: true, title: "স্পন্সর অফার ৩", description: "রেফারেল ড্যাশবোর্ডে যেতে নিচের শেষ স্পন্সর বাটনে ক্লিক করুন।", buttonText: "স্পন্সর পেজ দেখুন (Step 3)" }
+    ]
+  };
+
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const API = (CONFIG.apiBaseUrl || "").replace(/\/+$/, "");
+    const K_USR = "fmr_preview_user_v1", K_HIS = "fmr_success_history_v1", K_RES = "fmr_ad_resume_v1";
+    const st = { sim: null, refBy: null, user: null, offline: false, ads: [], adIdx: 0, onDone: null, nextScr: "screenSim", adOpened: false, lastScr: "screenWelcome", his: [], filter: "all" };
+
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const fullShare = (link) => { const m = (CONFIG.shareMessage || "").trim(); return m ? `${m}\n\n🔗 ${link}` : link; };
+    const shareUrl = (code) => location.protocol === "file:" ? `https://your-domain.com/?ref=${encodeURIComponent(code)}` : `${location.origin}${location.pathname}?ref=${encodeURIComponent(code)}`;
+    const validUrl = (u) => { try { const p = new URL((u || "").trim()); return p.protocol === "http:" || p.protocol === "https:"; } catch { return false; } };
+    const normPhone = (r) => { let c = (r || "").replace(/[\s\-()]/g, ""); if (c.startsWith("+880")) c = "0" + c.slice(4); else if (c.startsWith("880")) c = "0" + c.slice(3); return /^01[3-9]\d{8}$/.test(c) ? c : null; };
+    const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+    const save = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+    const alertMsg = (msg, ok) => { const b = $("alertBox"); b.textContent = msg; b.className = `alert ${ok ? "ok" : "err"}`; b.hidden = false; };
+    const loadMask = (on) => { $("loadingOverlay").hidden = !on; };
+
+    async function copyTxt(txt) {
+      try { await navigator.clipboard.writeText(txt); return true; }
+      catch { const t = document.createElement("textarea"); t.value = txt; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); const o = document.execCommand("copy"); document.body.removeChild(t); return o; }
+    }
+
+    function showScr(scr) {
+      $("alertBox").hidden = true;
+      if (!["screenPrivacy","screenTerms","screenHistory"].includes(scr.id)) st.lastScr = scr.id;
+      document.querySelectorAll(".scr").forEach((s) => s.classList.remove("active"));
+      scr.classList.add("active");
+      $("stepIndicator").textContent = scr.dataset.step || "";
+      const b = Number(scr.dataset.bar) || 1;
+      [1,2,3,4].forEach((n) => { const el = $(`sb${n}`); el.className = "s-bar" + (n < b ? " done" : n === b ? " cur" : ""); });
+      scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function addHis(item) {
+      if (item.key && st.his.some((x) => x.key === item.key)) return;
+      st.his.unshift({ ...item, ts: new Date().toISOString() });
+      st.his = st.his.slice(0, 40);
+      save(K_HIS, st.his);
+      renderHis();
+    }
+
+    function renderHis() {
+      $("headerHistoryCount").textContent = st.his.length;
+      const t = st.user?.referralTarget || CONFIG.referralTarget || 20, c = st.user?.referralCount || 0;
+      $("histKpiSteps").textContent = st.his.filter((i) => i.cat === "success").length;
+      $("histKpiRefs").textContent = `${c}/${t}`;
+      $("histKpiStatus").textContent = st.user?.rewardRequest ? "Submitted" : st.user?.eligible ? "Eligible" : "সক্রিয়";
+
+      const card = (i) => `<div class="tl-c"><span class="tl-d ${i.cat === "reward" ? "r" : ""}"></span><div class="tl-h"><span>${esc(i.title)}</span><span class="tl-b ${i.cat === "reward" ? "b-r" : "b-s"}">${esc(i.badge)}</span></div><p class="tl-p">${esc(i.desc)}</p><div class="tl-m"><span>${esc(i.tag || "Verified")}</span><span>${new Date(i.ts).toLocaleString("bn-BD",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",hour12:true})}</span></div></div>`;
+      const empty = `<div style="text-align:center;padding:18px;color:var(--s600);font-size:.84rem">এখনো কোনো হিস্ট্রি নেই।</div>`;
+      $("dashHistoryPreview").innerHTML = st.his.length ? `<div class="tl">${st.his.slice(0,3).map(card).join("")}</div>` : empty;
+      const list = st.filter === "all" ? st.his : st.his.filter((i) => i.cat === st.filter);
+      $("historyTimelineContainer").innerHTML = list.length ? `<div class="tl">${list.map(card).join("")}</div>` : empty;
+    }
+
+    function renderDash(u) {
+      st.user = u;
+      const t = Number(u.referralTarget) || CONFIG.referralTarget || 20, c = Number(u.referralCount) || 0, p = Math.min(100, Math.round((c / t) * 100));
+      const link = shareUrl(u.referralCode);
+      $("offlinePreviewNotice").hidden = !st.offline;
+      $("dashSim").textContent = $("rewardSim").textContent = u.simOperator;
+      $("dashPhone").textContent = $("rewardPhone").textContent = u.phoneMasked;
+      $("referralCounterText").textContent = `${c}/${t} Referrals Completed`;
+      $("referralPctText").textContent = `${p}%`;
+      $("referralProgressFill").style.width = `${p}%`;
+      $("referralLinkInput").value = link;
+      $("shareMessagePreviewText").textContent = fullShare(link);
+      $("btnGoToReward").hidden = !u.eligible;
+      $("actRegStatus").textContent = `${u.simOperator} (${u.phoneMasked})`;
+      $("actRefStatus").textContent = `${c} / ${t}`;
+      $("actRewardStatus").textContent = u.rewardRequest ? "সাবমিটেড" : u.eligible ? "যোগ্য (Eligible)" : "অপেক্ষমাণ";
+      $("rewardRefCount").textContent = `${c}/${t}`;
+      $("rewardEligibilityStatus").textContent = u.eligible ? "যোগ্য (Eligible)" : "অপেক্ষমান";
+
+      if (u.eligible) addHis({ key:`el_${u.referralCode}`, cat:"reward", title:"২০/২০ রেফারেল লক্ষ্য অর্জিত!", desc:`${u.simOperator} (${u.phoneMasked}) রিওয়ার্ডের জন্য যোগ্য হয়েছে।`, badge:"★ Eligible", tag:u.referralCode });
+      if (u.rewardRequest) {
+        $("btnRequestReward").disabled = true; $("btnRequestReward").textContent = "রিওয়ার্ড রিকোয়েস্ট পাঠানো হয়েছে";
+        $("rewardReqId").textContent = u.rewardRequest.requestId; $("rewardRequestResult").hidden = false;
+        addHis({ key:`rw_${u.rewardRequest.requestId}`, cat:"reward", title:"রিওয়ার্ড রিকোয়েস্ট সাবমিট সফল", desc:`ID: ${u.rewardRequest.requestId}`, badge:"✓ Submitted", tag:u.simOperator });
+      } else {
+        $("btnRequestReward").disabled = !u.eligible; $("btnRequestReward").textContent = "রিওয়ার্ড রিকোয়েস্ট পাঠান";
+        $("rewardRequestResult").hidden = true;
+      }
+      renderHis();
+    }
+
+    async function api(ep, opt = {}) {
+      if (location.protocol === "file:" && !API) throw { off: true };
+      const r = await fetch(`${API}${ep}`, { credentials:"include", headers:{ "Content-Type":"application/json" }, ...opt }).catch(() => { throw { off: true }; });
+      const d = (r.headers.get("content-type") || "").includes("json") ? await r.json().catch(() => ({})) : {};
+      if (!r.ok) { if ((r.status === 404 || r.status === 405) && !d.error) throw { off: true }; throw { msg: d.error || "অনুরোধ ব্যর্থ হয়েছে।", data: d }; }
+      return d;
+    }
+
+    function runAds(indices, nextId, onDone, tryOpen = false) {
+      const ads = indices.map((i) => ({ ...CONFIG.advertisements[i], i })).filter((a) => a && a.enabled);
+      if (!ads.length) return onDone();
+      let opened = false;
+      if (tryOpen && validUrl(ads[0].url)) { try { opened = Boolean(window.open(ads[0].url.trim(), "_blank", "noopener,noreferrer")); } catch {} }
+      st.ads = ads; st.adIdx = 0; st.onDone = onDone; st.nextScr = nextId;
+      drawAd(opened); showScr($("screenAd"));
+    }
+
+    function drawAd(opened = false) {
+      const a = st.ads[st.adIdx]; if (!a) return st.onDone();
+      st.adOpened = opened;
+      $("adTitle").textContent = a.title || `স্পন্সর অফার ${a.i + 1}`;
+      $("adDesc").textContent = a.description || "";
+      $("adBtnText").textContent = a.buttonText || "স্পন্সর পেজ দেখুন";
+      $("adTypeBadge").className = `chip ${a.required ? "c-r" : "c-b"}`;
+      $("adTypeBadge").textContent = a.required ? "প্রয়োজনীয় স্পন্সর ধাপ (Required)" : "ঐচ্ছিক স্পন্সর ধাপ";
+      const ok = validUrl(a.url);
+      $("adLinkWrapper").hidden = !ok;
+      $("btnOpenAd").href = ok ? a.url.trim() : "#";
+      $("btnAdContinue").disabled = ok && a.required && !opened;
+      $("adStatusNote").className = `ad-note ${opened ? "ok" : ""}`;
+      $("adStatusNote").textContent = opened ? "অ্যাড খোলা হয়েছে! এবার Continue চাপুন।" : ok ? "পরবর্তী ধাপে যেতে স্পন্সর বাটনে ক্লিক করে অ্যাডটি দেখুন।" : "Continue চাপুন।";
+    }
+
+    // Events
+    $("brandHomeBtn").onclick = () => showScr(st.user ? (st.user.eligible ? $("screenReward") : $("screenReferral")) : $("screenWelcome"));
+    $("btnHeaderHistory").onclick = $("btnOpenFullHistory").onclick = () => { renderHis(); showScr($("screenHistory")); };
+    $("btnHistoryBack").onclick = () => showScr($(st.lastScr) || $("screenWelcome"));
+    document.querySelectorAll(".h-tab").forEach((b) => b.onclick = () => {
+      document.querySelectorAll(".h-tab").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active"); st.filter = b.dataset.filter; renderHis();
+    });
+
+    $("btnWelcomeYes").onclick = () => {
+      addHis({ key:"w_yes", cat:"success", title:"অংশগ্রহণ শুরু", desc:"প্রথম ধাপ শুরু হয়েছে।", badge:"✓ Success", tag:"Step 0" });
+      runAds([0], "screenSim", () => showScr($("screenSim")), true);
+    };
+    $("btnWelcomeNo").onclick = () => showScr($("screenExit"));
+    $("btnExitBack").onclick = () => showScr($("screenWelcome"));
+
+    $("btnOpenAd").onclick = () => {
+      st.adOpened = true; $("btnAdContinue").disabled = false;
+      $("adStatusNote").className = "ad-note ok"; $("adStatusNote").textContent = "স্পন্সর পেজ খোলা হয়েছে! এবার Continue চাপুন।";
+    };
+    $("btnOpenAdSameTab").onclick = () => {
+      const a = st.ads[st.adIdx]; if (!a || !validUrl(a.url)) return;
+      addHis({ key:`ad_${a.i}`, cat:"success", title:`${a.title} সম্পন্ন`, desc:"স্পন্সর ভিজিট সম্পন্ন।", badge:"✓ Success", tag:`Ad #${a.i + 1}` });
+      try { sessionStorage.setItem(K_RES, JSON.stringify({ next: st.nextScr, sim: st.sim, user: st.user, off: st.offline })); } catch {}
+      location.href = a.url.trim();
+    };
+    $("btnAdContinue").onclick = () => {
+      const a = st.ads[st.adIdx];
+      if (a?.required && validUrl(a.url) && !st.adOpened) return alertMsg("প্রথমে স্পন্সর বাটনে ক্লিক করুন।");
+      if (a) addHis({ key:`ad_${a.i}`, cat:"success", title:`${a.title} সম্পন্ন`, desc:"স্পন্সর ভিজিট সম্পন্ন।", badge:"✓ Success", tag:`Ad #${a.i + 1}` });
+      if (++st.adIdx < st.ads.length) drawAd(false); else st.onDone();
+    };
+
+    document.querySelectorAll(".sim").forEach((c) => c.onclick = () => {
+      document.querySelectorAll(".sim").forEach((x) => x.classList.remove("sel"));
+      c.classList.add("sel"); st.sim = c.dataset.sim; $("alertBox").hidden = true;
+    });
+    $("btnSimSubmit").onclick = () => {
+      if (!st.sim) return alertMsg("অনুগ্রহ করে SIM নির্বাচন করুন।");
+      addHis({ key:`sim_${st.sim}`, cat:"success", title:`SIM (${st.sim}) নির্বাচিত`, desc:"সিম অপারেটর নির্বাচন সফল।", badge:"✓ Success", tag:"Step 1" });
+      $("selectedSimHint").textContent = st.sim;
+      runAds([1], "screenPhone", () => { showScr($("screenPhone")); $("phoneInput").focus(); }, true);
+    };
+
+    $("phoneForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!st.sim) return showScr($("screenSim"));
+      const ph = normPhone($("phoneInput").value);
+      if (!ph) return alertMsg("সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (017XXXXXXXX)।");
+      loadMask(true);
+      try {
+        const res = await api("/api/participate", { method:"POST", body:JSON.stringify({ simOperator:st.sim, phone:ph, referralCode:st.refBy }) });
+        st.offline = false; $("inviteBanner").hidden = true;
+        addHis({ key:`reg_${res.user.referralCode}`, cat:"success", title:"নম্বর রেজিস্ট্রেশন সফল", desc:`${res.user.simOperator} (${res.user.phoneMasked})`, badge:"✓ Success", tag:res.user.referralCode });
+        renderDash(res.user);
+        runAds([2], "screenReferral", () => showScr($("screenReferral")), false);
+      } catch (err) {
+        if (err.off) {
+          st.offline = true; $("inviteBanner").hidden = true;
+          const u = { referralCode: Math.random().toString(36).slice(2,10).toUpperCase(), simOperator:st.sim, phoneMasked:`${ph.slice(0,3)}****${ph.slice(7)}`, referralCount:0, referralTarget:CONFIG.referralTarget||20, eligible:false, rewardRequest:null };
+          save(K_USR, u);
+          addHis({ key:`reg_${u.referralCode}`, cat:"success", title:"নম্বর যাচাই সম্পন্ন", desc:`${u.simOperator} (${u.phoneMasked})`, badge:"✓ Success", tag:u.referralCode });
+          renderDash(u);
+          runAds([2], "screenReferral", () => showScr($("screenReferral")), false);
+        } else if (err.data?.user) {
+          renderDash(err.data.user); showScr($("screenReferral")); alertMsg(err.msg, true);
+        } else alertMsg(err.msg || "তথ্য সাবমিট করা যায়নি।");
+      } finally { loadMask(false); }
+    };
+
+    $("btnResetPreview").onclick = () => {
+      save(K_USR, null); st.user = null; st.sim = null; st.offline = false; $("phoneInput").value = "";
+      document.querySelectorAll(".sim").forEach((x) => x.classList.remove("sel")); showScr($("screenWelcome"));
+    };
+
+    $("btnRefreshProgress").onclick = async () => {
+      if (st.offline) return alertMsg("লাইভ রেফারেল কাউন্ট পেতে ব্যাকএন্ড সার্ভার (server.js) সংযুক্ত করুন।");
+      loadMask(true);
+      try {
+        const me = await api("/api/me");
+        if (me.authenticated && me.user) { renderDash(me.user); me.user.eligible ? showScr($("screenReward")) : alertMsg("আপডেট সম্পন্ন।", true); }
+      } catch { alertMsg("সার্ভারের সাথে সংযোগ নেই।"); } finally { loadMask(false); }
+    };
+
+    $("btnCopyLink").onclick = async () => {
+      const txt = fullShare($("referralLinkInput").value);
+      await copyTxt(txt); $("btnCopyLink").textContent = "Copied!";
+      addHis({ key:"cp", cat:"reward", title:"প্রোমো লেখা ও লিংক কপি", desc:"সম্পূর্ণ প্রোমো মেসেজ কপি হয়েছে।", badge:"✓ Copied", tag:"Share" });
+      alertMsg("সম্পূর্ণ প্রোমো লেখা ও লিংক কপি হয়েছে!", true);
+      setTimeout(() => $("btnCopyLink").textContent = "Copy All", 2000);
+    };
+
+    $("btnShareMessenger").onclick = async () => {
+      const l = $("referralLinkInput").value, t = fullShare(l);
+      await copyTxt(t);
+      if (navigator.share) { try { await navigator.share({ title:CONFIG.websiteName, text:t }); return; } catch {} }
+      location.href = /Android|iPhone|iPad/i.test(navigator.userAgent) ? `fb-messenger://share/?link=${encodeURIComponent(l)}` : "https://www.messenger.com/";
+      alertMsg("সম্পূর্ণ প্রোমো লেখা ও লিংক কপি হয়েছে! চ্যাটে Paste করুন।", true);
+    };
+
+    $("btnShareFacebook").onclick = async () => {
+      const l = $("referralLinkInput").value, t = fullShare(l);
+      await copyTxt(t);
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(l)}&quote=${encodeURIComponent(CONFIG.shareMessage.trim())}`, "_blank", "noopener,noreferrer");
+      alertMsg("সম্পূর্ণ বাংলা লেখা ও লিংক কপি হয়েছে! পোস্ট বক্সে Paste করুন।", true);
+    };
+
+    $("btnShareWhatsapp").onclick = async () => {
+      const t = fullShare($("referralLinkInput").value);
+      await copyTxt(t);
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(t)}`, "_blank", "noopener,noreferrer");
+    };
+
+    $("btnShareDirect").onclick = async () => {
+      const t = fullShare($("referralLinkInput").value);
+      await copyTxt(t);
+      if (navigator.share) { try { await navigator.share({ title:CONFIG.websiteName, text:t }); return; } catch {} }
+      location.href = `sms:${/iPhone|iPad|iPod/i.test(navigator.userAgent) ? "&" : "?"}body=${encodeURIComponent(t)}`;
+    };
+
+    $("btnGoToReward").onclick = () => st.user?.eligible && showScr($("screenReward"));
+    $("btnBackToDashboard").onclick = () => showScr($("screenReferral"));
+    $("btnRequestReward").onclick = async () => {
+      loadMask(true);
+      try { const r = await api("/api/reward/request", { method:"POST", body:"{}" }); st.user.rewardRequest = r.rewardRequest; renderDash(st.user); alertMsg("রিকোয়েস্ট সংরক্ষিত হয়েছে!", true); }
+      catch (e) { alertMsg(e.off ? "রিকোয়েস্ট পাঠাতে ব্যাকএন্ড সার্ভার সংযুক্ত করুন।" : (e.msg || "ব্যর্থ হয়েছে।")); }
+      finally { loadMask(false); }
+    };
+
+    $("btnOpenPrivacy").onclick = () => showScr($("screenPrivacy"));
+    $("btnOpenTerms").onclick = () => showScr($("screenTerms"));
+    document.querySelectorAll(".btn-legal-back").forEach((b) => b.onclick = () => showScr($(st.lastScr) || $("screenWelcome")));
+
+    // Init
+    (async () => {
+      $("brandNameText").textContent = $("footerBrandName").textContent = CONFIG.websiteName;
+      $("footerYear").textContent = new Date().getFullYear();
+      document.title = `${CONFIG.websiteName} — ফ্রিতে MB রিওয়ার্ড`;
+      st.his = load(K_HIS, []); renderHis();
+
+      try {
+        const res = JSON.parse(sessionStorage.getItem(K_RES) || "null");
+        sessionStorage.removeItem(K_RES);
+        if (res?.next && $(res.next)) {
+          if (res.sim) { st.sim = res.sim; $("selectedSimHint").textContent = res.sim; }
+          if (res.user) { st.offline = res.off; renderDash(res.user); }
+          return showScr($(res.next));
+        }
+      } catch {}
+
+      loadMask(true);
+      try {
+        const ref = new URLSearchParams(location.search).get("ref");
+        if (ref && /^[A-Za-z0-9]{4,16}$/.test(ref.trim())) {
+          const v = await api("/api/referral/visit", { method:"POST", body:JSON.stringify({ code:ref.trim().toUpperCase() }) }).catch(() => null);
+          st.refBy = v?.valid ? v.code : ref.trim().toUpperCase();
+        }
+        const me = await api("/api/me");
+        if (me.referredByCode && !st.refBy) st.refBy = me.referredByCode;
+        if (st.refBy && !me.authenticated) { $("inviteCodeBadge").textContent = st.refBy; $("inviteBanner").hidden = false; }
+        if (me.authenticated && me.user) { renderDash(me.user); showScr(me.user.eligible ? $("screenReward") : $("screenReferral")); }
+        else showScr($("screenWelcome"));
+      } catch {
+        const su = load(K_USR, null);
+        if (su) { st.offline = true; renderDash(su); showScr(su.eligible ? $("screenReward") : $("screenReferral")); }
+        else { if (st.refBy) { $("inviteCodeBadge").textContent = st.refBy; $("inviteBanner").hidden = false; } showScr($("screenWelcome")); }
+      } finally { loadMask(false); }
+    })();
+  })();
+</script>
+</body>
+</html>
